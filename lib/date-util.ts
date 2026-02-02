@@ -85,16 +85,13 @@ export function scrapeMonth(date: Date) {
     date.setDate(date.getDate() + 1);
   }
 
-  let lastRow = 5;
-  if (tracker[5] === undefined) {
-    lastRow = 4;
-    tracker[5] = fill([], 7);
-  }
-
-  let lastRowLength = tracker[lastRow].length;
-  if (lastRowLength < 7) {
-    let filled = tracker[lastRow].concat(fill([], 7 - lastRowLength));
-    tracker[lastRow] = filled;
+  for (let r = 0; r < 6; r++) {
+    if (tracker[r] === undefined) {
+      tracker[r] = fill([], 7);
+    } else if (tracker[r].length < 7) {
+      let filled = tracker[r].concat(fill([], 7 - tracker[r].length));
+      tracker[r] = filled;
+    }
   }
 
   data.month = tracker;
